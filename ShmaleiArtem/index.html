@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Сапер</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game">
+      <h1 class="game__title">Сапер</h1>
+
+      <header class="game-header">
+        <output class="counter" aria-label="Залишилось прапорців">010</output>
+        <button class="start-button" type="button">Нова гра</button>
+        <output class="counter" role="timer" aria-label="Час гри">000</output>
+      </header>
+
+      <section class="board" aria-label="Ігрове поле">
+        <button class="cell cell--open" type="button" aria-label="Порожня"></button>
+        <button class="cell cell--open" type="button" aria-label="Порожня"></button>
+        <button class="cell cell--open cell--1" type="button">1</button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+
+        <button class="cell cell--open" type="button" aria-label="Порожня"></button>
+        <button class="cell cell--open" type="button" aria-label="Порожня"></button>
+        <button class="cell cell--open cell--1" type="button">1</button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell cell--flag" type="button" aria-label="Прапорець"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+
+        <button class="cell cell--open cell--1" type="button">1</button>
+        <button class="cell cell--open cell--1" type="button">1</button>
+        <button class="cell cell--open cell--2" type="button">2</button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell cell--flag" type="button" aria-label="Прапорець"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+
+        <button class="cell cell--open cell--3" type="button">3</button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell cell--flag" type="button" aria-label="Прапорець"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell cell--mine" type="button" aria-label="Міна"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell cell--mine" type="button" aria-label="Міна"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell cell--mine cell--hit" type="button" aria-label="Міна, на яку натиснули"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell cell--flag cell--wrong" type="button" aria-label="Прапорець без міни"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell cell--flag" type="button" aria-label="Прапорець"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+        <button class="cell" type="button" aria-label="Закрита"></button>
+      </section>
+    </main>
+  </body>
+</html>
