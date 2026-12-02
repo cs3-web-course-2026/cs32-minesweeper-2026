@@ -21,9 +21,10 @@ const gameState = {
   status: 'process',
   gameTime: 0,
   timerId: null,
-  board: [],
-  explodedCell: null,
 };
+
+let board = [];
+let explodedCell = null;
 
 const boardElement = document.getElementById('game-board');
 const flagsCounterElement = document.getElementById('flags-counter');
@@ -36,7 +37,7 @@ function isInsideBoard(row, col, rows, cols) {
 }
 
 function generateField(rows, cols, minesCount) {
-  const board = Array.from({ length: rows }, () =>
+  const newBoard = Array.from({ length: rows }, () =>
     Array.from({ length: cols }, () => ({
       type: 'empty',
       neighborMines: 0,
@@ -45,29 +46,29 @@ function generateField(rows, cols, minesCount) {
   );
 
   const totalCells = rows * cols;
-  const targetMines = Math.min(minesCount, totalCells);
+  const targetMines = Math.max(0, Math.min(minesCount, totalCells));
   let placedMines = 0;
 
   while (placedMines < targetMines) {
     const randomRow = Math.floor(Math.random() * rows);
     const randomCol = Math.floor(Math.random() * cols);
 
-    if (board[randomRow][randomCol].type !== 'mine') {
-      board[randomRow][randomCol].type = 'mine';
+    if (newBoard[randomRow][randomCol].type !== 'mine') {
+      newBoard[randomRow][randomCol].type = 'mine';
       placedMines += 1;
     }
   }
 
-  return board;
+  return newBoard;
 }
 
-function countNeighbourMines(board) {
-  const rows = board.length;
-  const cols = rows > 0 ? board[0].length : 0;
+function countNeighbourMines(targetBoard) {
+  const rows = targetBoard.length;
+  const cols = rows > 0 ? targetBoard[0].length : 0;
 
   for (let row = 0; row < rows; row += 1) {
     for (let col = 0; col < cols; col += 1) {
-      if (board[row][col].type === 'mine') {
+      if (targetBoard[row][col].type === 'mine') {
         continue;
       }
 
@@ -79,13 +80,13 @@ function countNeighbourMines(board) {
 
         if (
           isInsideBoard(nextRow, nextCol, rows, cols) &&
-          board[nextRow][nextCol].type === 'mine'
+          targetBoard[nextRow][nextCol].type === 'mine'
         ) {
           minesAround += 1;
         }
       }
 
-      board[row][col].neighborMines = minesAround;
+      targetBoard[row][col].neighborMines = minesAround;
     }
   }
 }
@@ -108,15 +109,13 @@ function startTimer() {
       return;
     }
 
-    if (gameState.gameTime < MAX_DISPLAY_TIME) {
-      gameState.gameTime += 1;
-      updateTimerDisplay();
-    }
+    gameState.gameTime += 1;
+    updateTimerDisplay();
   }, 1000);
 }
 
-function revealAllMines(board) {
-  for (const row of board) {
+function revealAllMines(targetBoard) {
+  for (const row of targetBoard) {
     for (const cell of row) {
       if (cell.type === 'mine' && cell.state === 'closed') {
         cell.state = 'opened';
@@ -125,8 +124,8 @@ function revealAllMines(board) {
   }
 }
 
-function flagRemainingMines(board) {
-  for (const row of board) {
+function flagRemainingMines(targetBoard) {
+  for (const row of targetBoard) {
     for (const cell of row) {
       if (cell.type === 'mine' && cell.state === 'closed') {
         cell.state = 'flagged';
@@ -135,13 +134,13 @@ function flagRemainingMines(board) {
   }
 }
 
-function checkWin(board, minesCount) {
-  const rows = board.length;
-  const cols = rows > 0 ? board[0].length : 0;
+function checkWin(targetBoard, minesCount) {
+  const rows = targetBoard.length;
+  const cols = rows > 0 ? targetBoard[0].length : 0;
   const safeCellsTotal = rows * cols - minesCount;
   let openedSafeCells = 0;
 
-  for (const row of board) {
+  for (const row of targetBoard) {
     for (const cell of row) {
       if (cell.type === 'empty' && cell.state === 'opened') {
         openedSafeCells += 1;
@@ -161,7 +160,7 @@ function openCell(row, col) {
     return;
   }
 
-  const cell = gameState.board[row][col];
+  const cell = board[row][col];
 
   if (cell.state === 'opened' || cell.state === 'flagged') {
     return;
@@ -170,8 +169,8 @@ function openCell(row, col) {
   if (cell.type === 'mine') {
     cell.state = 'opened';
     gameState.status = 'lose';
-    gameState.explodedCell = { row, col };
-    revealAllMines(gameState.board);
+    explodedCell = { row, col };
+    revealAllMines(board);
     stopTimer();
     return;
   }
@@ -186,10 +185,10 @@ function openCell(row, col) {
 
   if (
     gameState.status === 'process' &&
-    checkWin(gameState.board, gameState.minesCount)
+    checkWin(board, gameState.minesCount)
   ) {
     gameState.status = 'win';
-    flagRemainingMines(gameState.board);
+    flagRemainingMines(board);
     stopTimer();
   }
 }
@@ -203,7 +202,7 @@ function toggleFlag(row, col) {
     return;
   }
 
-  const cell = gameState.board[row][col];
+  const cell = board[row][col];
 
   if (cell.state === 'opened') {
     return;
@@ -212,10 +211,10 @@ function toggleFlag(row, col) {
   cell.state = cell.state === 'closed' ? 'flagged' : 'closed';
 }
 
-function countFlaggedCells(board) {
+function countFlaggedCells(targetBoard) {
   let flags = 0;
 
-  for (const row of board) {
+  for (const row of targetBoard) {
     for (const cell of row) {
       if (cell.state === 'flagged') {
         flags += 1;
@@ -236,8 +235,7 @@ function formatCounterValue(value) {
 }
 
 function updateFlagsDisplay() {
-  const remainingFlags =
-    gameState.minesCount - countFlaggedCells(gameState.board);
+  const remainingFlags = gameState.minesCount - countFlaggedCells(board);
   flagsCounterElement.textContent = formatCounterValue(remainingFlags);
   flagsCounterElement.setAttribute(
     'aria-label',
@@ -297,9 +295,9 @@ function buildCellView(cell, row, col) {
   const isLost = gameState.status === 'lose';
   const isExploded =
     isLost &&
-    gameState.explodedCell !== null &&
-    gameState.explodedCell.row === row &&
-    gameState.explodedCell.col === col;
+    explodedCell !== null &&
+    explodedCell.row === row &&
+    explodedCell.col === col;
 
   if (cell.state === 'flagged') {
     if (isLost && cell.type !== 'mine') {
@@ -349,13 +347,22 @@ function buildCellView(cell, row, col) {
 }
 
 function renderBoard() {
+  const activeElement = document.activeElement;
+  const wasBoardFocused =
+    activeElement !== null &&
+    boardElement.contains(activeElement) &&
+    activeElement.classList.contains('cell');
+  const focusedRow = wasBoardFocused ? activeElement.dataset.row : null;
+  const focusedCol = wasBoardFocused ? activeElement.dataset.col : null;
+
   boardElement.style.setProperty('--rows', String(gameState.rows));
   boardElement.style.setProperty('--cols', String(gameState.cols));
-  boardElement.innerHTML = '';
+
+  const fragment = document.createDocumentFragment();
 
   for (let row = 0; row < gameState.rows; row += 1) {
     for (let col = 0; col < gameState.cols; col += 1) {
-      const cellButton = buildCellView(gameState.board[row][col], row, col);
+      const cellButton = buildCellView(board[row][col], row, col);
 
       cellButton.addEventListener('click', () => {
         handleCellClick(row, col);
@@ -366,7 +373,18 @@ function renderBoard() {
         handleCellRightClick(row, col);
       });
 
-      boardElement.appendChild(cellButton);
+      fragment.appendChild(cellButton);
+    }
+  }
+
+  boardElement.replaceChildren(fragment);
+
+  if (wasBoardFocused && focusedRow !== null && focusedCol !== null) {
+    const replacementButton = boardElement.querySelector(
+      `.cell[data-row="${focusedRow}"][data-col="${focusedCol}"]`
+    );
+    if (replacementButton) {
+      replacementButton.focus();
     }
   }
 }
@@ -384,7 +402,7 @@ function handleCellClick(row, col) {
     return;
   }
 
-  const targetCell = gameState.board[row][col];
+  const targetCell = board[row][col];
   if (targetCell.state !== 'closed') {
     return;
   }
@@ -403,7 +421,7 @@ function handleCellRightClick(row, col) {
     return;
   }
 
-  const targetCell = gameState.board[row][col];
+  const targetCell = board[row][col];
   if (targetCell.state === 'opened') {
     return;
   }
@@ -421,13 +439,9 @@ function initGame() {
   stopTimer();
   gameState.status = 'process';
   gameState.gameTime = 0;
-  gameState.explodedCell = null;
-  gameState.board = generateField(
-    gameState.rows,
-    gameState.cols,
-    gameState.minesCount
-  );
-  countNeighbourMines(gameState.board);
+  explodedCell = null;
+  board = generateField(gameState.rows, gameState.cols, gameState.minesCount);
+  countNeighbourMines(board);
   renderGame();
 }
 

@@ -211,11 +211,11 @@ body {
     z-index: 1;
 }
 
-.cell:hover:not(.cell-open) {
+.cell:hover:not(.cell-open, .cell-mine, .cell-exploded, .cell-wrong-flag) {
     background-color: #c9c9c9;
 }
 
-.cell:active:not(.cell-open) {
+.cell:active:not(.cell-open, .cell-mine, .cell-exploded, .cell-wrong-flag) {
     border-top: 2px solid var(--border-dark);
     border-left: 2px solid var(--border-dark);
     border-right: 1px solid var(--border-light);
