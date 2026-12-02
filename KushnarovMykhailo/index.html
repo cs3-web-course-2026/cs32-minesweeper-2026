@@ -1,167 +1,61 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Сапер — Кушнарьов Михайло</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-<main class="page">
-  <section class="window" aria-labelledby="game-title">
-    <div class="title-bar">
-      <div class="title-bar-info">
-        <span class="title-bar-icon" aria-hidden="true">💣</span>
-        <h1 class="title-bar-text" id="game-title">Сапер</h1>
-      </div>
-      <div class="title-bar-controls" aria-hidden="true">
-        <span class="title-bar-btn">_</span>
-        <span class="title-bar-btn">□</span>
-        <span class="title-bar-btn">×</span>
-      </div>
+<main class="window" aria-labelledby="game-title">
+  <div class="title-bar">
+    <h1 class="title-bar-text" id="game-title">Сапер</h1>
+    <div class="title-controls" aria-hidden="true">
+      <span class="title-btn">_</span>
+      <span class="title-btn">□</span>
+      <span class="title-btn">×</span>
     </div>
+  </div>
 
-    <div class="game-body">
-      <header class="game-header">
-        <div class="lcd-counter" role="status" aria-live="polite" aria-label="Залишилось прапорців: 10">010</div>
+  <div class="game-body">
+    <header class="game-header">
+      <div
+        class="lcd-counter"
+        id="flags-counter"
+        role="status"
+        aria-live="polite"
+        aria-label="Залишилось прапорців: 10"
+      >010</div>
 
-        <button
-          type="button"
-          class="reset-btn"
-          aria-label="Почати нову гру"
-          title="Нова гра"
-        >
-          <span aria-hidden="true">😵</span>
-        </button>
+      <button
+        type="button"
+        class="reset-btn"
+        id="reset-btn"
+        aria-label="Почати нову гру"
+        title="Нова гра"
+      >🙂</button>
 
-        <div class="lcd-counter" aria-label="Час гри у секундах: 42">042</div>
-      </header>
+      <div
+        class="lcd-counter"
+        id="timer-counter"
+        aria-label="Час гри у секундах: 0"
+      >000</div>
+    </header>
 
-      <div class="board-frame">
-        <div class="board" role="group" aria-label="Ігрове поле 9 на 9">
-          <!-- Рядок 1 -->
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-closed" aria-label="Закрита клітинка"></button>
-          <button type="button" class="cell cell-closed" aria-label="Закрита клітинка"></button>
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
+    <div
+      class="game-status"
+      id="game-status"
+      role="status"
+      aria-live="polite"
+    ></div>
 
-          <!-- Рядок 2 -->
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-opened cell-n2" aria-label="Відкрита клітинка: 2 міни поруч">2</button>
-          <button type="button" class="cell cell-flagged" aria-label="Прапорець на міні">
-            <span aria-hidden="true">🚩</span>
-          </button>
-          <button type="button" class="cell cell-closed" aria-label="Закрита клітинка"></button>
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-
-          <!-- Рядок 3 -->
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-opened cell-n2" aria-label="Відкрита клітинка: 2 міни поруч">2</button>
-          <button type="button" class="cell cell-mine" aria-label="Клітинка з міною">
-            <span aria-hidden="true">💣</span>
-          </button>
-          <button type="button" class="cell cell-opened cell-n2" aria-label="Відкрита клітинка: 2 міни поруч">2</button>
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-
-          <!-- Рядок 4 -->
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-flagged-wrong" aria-label="Помилковий прапорець без міни">
-            <span aria-hidden="true">🚩</span>
-          </button>
-          <button type="button" class="cell cell-opened cell-n2" aria-label="Відкрита клітинка: 2 міни поруч">2</button>
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-
-          <!-- Рядок 5 -->
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-mine-exploded" aria-label="Підірвана міна, натиснута гравцем">
-            <span aria-hidden="true">💥</span>
-          </button>
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-
-          <!-- Рядок 6 -->
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-opened cell-n2" aria-label="Відкрита клітинка: 2 міни поруч">2</button>
-          <button type="button" class="cell cell-opened cell-n2" aria-label="Відкрита клітинка: 2 міни поруч">2</button>
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-
-          <!-- Рядок 7 -->
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-opened cell-n2" aria-label="Відкрита клітинка: 2 міни поруч">2</button>
-          <button type="button" class="cell cell-opened cell-n2" aria-label="Відкрита клітинка: 2 міни поруч">2</button>
-          <button type="button" class="cell cell-opened cell-n2" aria-label="Відкрита клітинка: 2 міни поруч">2</button>
-          <button type="button" class="cell cell-mine" aria-label="Клітинка з міною">
-            <span aria-hidden="true">💣</span>
-          </button>
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-closed" aria-label="Закрита клітинка"></button>
-          <button type="button" class="cell cell-closed" aria-label="Закрита клітинка"></button>
-
-          <!-- Рядок 8 -->
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-flagged" aria-label="Прапорець на міні">
-            <span aria-hidden="true">🚩</span>
-          </button>
-          <button type="button" class="cell cell-mine" aria-label="Клітинка з міною">
-            <span aria-hidden="true">💣</span>
-          </button>
-          <button type="button" class="cell cell-opened cell-n2" aria-label="Відкрита клітинка: 2 міни поруч">2</button>
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-closed" aria-label="Закрита клітинка"></button>
-          <button type="button" class="cell cell-closed" aria-label="Закрита клітинка"></button>
-
-          <!-- Рядок 9 -->
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-opened cell-n2" aria-label="Відкрита клітинка: 2 міни поруч">2</button>
-          <button type="button" class="cell cell-opened cell-n2" aria-label="Відкрита клітинка: 2 міни поруч">2</button>
-          <button type="button" class="cell cell-opened cell-n1" aria-label="Відкрита клітинка: 1 міна поруч">1</button>
-          <button type="button" class="cell cell-opened" aria-label="Відкрита порожня клітинка"></button>
-          <button type="button" class="cell cell-closed" aria-label="Закрита клітинка"></button>
-          <button type="button" class="cell cell-closed" aria-label="Закрита клітинка"></button>
-          <button type="button" class="cell cell-closed" aria-label="Закрита клітинка"></button>
-        </div>
-      </div>
-
-      <footer class="legend" aria-label="Позначення станів клітинок">
-        <span class="legend-item">🚩 Прапорець на міні</span>
-        <span class="legend-item legend-item-wrong">🚩 Помилковий прапорець</span>
-        <span class="legend-item">💣 Міна</span>
-        <span class="legend-item legend-item-exploded">💥 Вибух</span>
-      </footer>
-    </div>
-  </section>
+    <section
+      class="game-board"
+      id="game-board"
+      aria-label="Ігрове поле Сапер"
+    ></section>
+  </div>
 </main>
 </body>
 </html>
