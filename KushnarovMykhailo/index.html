@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сапер — Кушнарьов Михайло</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<main class="window" aria-labelledby="game-title">
+  <div class="title-bar">
+    <h1 class="title-bar-text" id="game-title">Сапер</h1>
+    <div class="title-controls" aria-hidden="true">
+      <span class="title-btn">_</span>
+      <span class="title-btn">□</span>
+      <span class="title-btn">×</span>
+    </div>
+  </div>
+
+  <div class="game-body">
+    <header class="game-header">
+      <div
+        class="lcd-counter"
+        id="flags-counter"
+        role="status"
+        aria-live="polite"
+        aria-label="Залишилось прапорців: 10"
+      >010</div>
+
+      <button
+        type="button"
+        class="reset-btn"
+        id="reset-btn"
+        aria-label="Почати нову гру"
+        title="Нова гра"
+      >🙂</button>
+
+      <div
+        class="lcd-counter"
+        id="timer-counter"
+        aria-label="Час гри у секундах: 0"
+      >000</div>
+    </header>
+
+    <div
+      class="game-status"
+      id="game-status"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <section
+      class="game-board"
+      id="game-board"
+      aria-label="Ігрове поле Сапер"
+    ></section>
+  </div>
+</main>
+</body>
+</html>
