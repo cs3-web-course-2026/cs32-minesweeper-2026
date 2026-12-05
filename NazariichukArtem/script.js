@@ -3,16 +3,33 @@ document.addEventListener('DOMContentLoaded', () => {
   const COLS = 9;
   const MINES_COUNT = 10;
 
+  const GAME_STATUS = {
+    PROCESS: 'process',
+    WIN: 'win',
+    LOSE: 'lose',
+  };
+
+  const CELL_TYPE = {
+    EMPTY: 'empty',
+    MINE: 'mine',
+  };
+
+  const CELL_STATE = {
+    CLOSED: 'closed',
+    OPENED: 'opened',
+    FLAGGED: 'flagged',
+  };
+
   const gameState = {
     rows: ROWS,
     cols: COLS,
     minesCount: MINES_COUNT,
-    status: 'process',
+    status: GAME_STATUS.PROCESS,
     gameTime: 0,
     timerId: null,
-    explodedCell: null,
-    board: [],
   };
+
+  let board = [];
 
   const gridContainer = document.querySelector('.game-grid');
   const timerElement = document.querySelector('.timer');
@@ -29,11 +46,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  function formatTimerDisplay(seconds) {
+    const clamped = Math.min(Math.max(seconds, 0), 999);
+    return String(clamped).padStart(3, '0');
+  }
+
+  function renderTimer() {
+    if (!timerElement) return;
+    timerElement.innerHTML = `<span class="icon">&#9201;</span> ${formatTimerDisplay(gameState.gameTime)}`;
+  }
+
   function updateMinesCounter() {
     let flagsPlaced = 0;
-    for (let r = 0; r < gameState.rows; r++) {
-      for (let c = 0; c < gameState.cols; c++) {
-        if (gameState.board[r][c].state === 'flagged') {
+    for (let row = 0; row < gameState.rows; row++) {
+      for (let col = 0; col < gameState.cols; col++) {
+        if (board[row][col].state === CELL_STATE.FLAGGED) {
           flagsPlaced++;
         }
       }
@@ -58,96 +85,110 @@ document.addEventListener('DOMContentLoaded', () => {
   function startTimer() {
     if (gameState.timerId !== null) return;
     gameState.timerId = setInterval(() => {
-      gameState.gameTime++;
-      if (gameState.gameTime > 999) {
-        gameState.gameTime = 999;
-      }
-      timerElement.innerHTML = `<span class="icon">&#9201;</span> ${String(gameState.gameTime).padStart(3, '0')}`;
+      gameState.gameTime += 1;
+      renderTimer();
     }, 1000);
   }
 
   function generateField(rows, cols, minesCount) {
-    const board = [];
-    for (let r = 0; r < rows; r++) {
-      board[r] = [];
-      for (let c = 0; c < cols; c++) {
-        board[r][c] = {
-          type: 'empty',
-          state: 'closed',
+    const generatedBoard = [];
+    for (let row = 0; row < rows; row++) {
+      generatedBoard[row] = [];
+      for (let col = 0; col < cols; col++) {
+        generatedBoard[row][col] = {
+          type: CELL_TYPE.EMPTY,
+          state: CELL_STATE.CLOSED,
           neighborMines: 0,
-          row: r,
-          col: c,
+          exploded: false,
+          row,
+          col,
         };
       }
     }
 
     let placed = 0;
     while (placed < minesCount) {
-      const r = Math.floor(Math.random() * rows);
-      const c = Math.floor(Math.random() * cols);
-      if (board[r][c].type !== 'mine') {
-        board[r][c].type = 'mine';
+      const row = Math.floor(Math.random() * rows);
+      const col = Math.floor(Math.random() * cols);
+      if (generatedBoard[row][col].type !== CELL_TYPE.MINE) {
+        generatedBoard[row][col].type = CELL_TYPE.MINE;
         placed++;
       }
     }
 
-    countNeighbourMines(board, rows, cols);
-    return board;
+    countNeighbourMines(generatedBoard, rows, cols);
+    return generatedBoard;
   }
 
-  function countNeighbourMines(board, rows, cols) {
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        if (board[r][c].type === 'mine') continue;
+  function countNeighbourMines(targetBoard, rows, cols) {
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < cols; col++) {
+        if (targetBoard[row][col].type === CELL_TYPE.MINE) continue;
 
         let count = 0;
-        for (let dr = -1; dr <= 1; dr++) {
-          for (let dc = -1; dc <= 1; dc++) {
-            if (dr === 0 && dc === 0) continue;
-            const nr = r + dr;
-            const nc = c + dc;
-            if (nr >= 0 && nr < rows && nc >= 0 && nc < cols) {
-              if (board[nr][nc].type === 'mine') {
+        for (let rowOffset = -1; rowOffset <= 1; rowOffset++) {
+          for (let colOffset = -1; colOffset <= 1; colOffset++) {
+            if (rowOffset === 0 && colOffset === 0) continue;
+            const neighborRow = row + rowOffset;
+            const neighborCol = col + colOffset;
+            if (
+              neighborRow >= 0 &&
+              neighborRow < rows &&
+              neighborCol >= 0 &&
+              neighborCol < cols
+            ) {
+              if (
+                targetBoard[neighborRow][neighborCol].type === CELL_TYPE.MINE
+              ) {
                 count++;
               }
             }
           }
         }
-        board[r][c].neighborMines = count;
+        targetBoard[row][col].neighborMines = count;
       }
     }
   }
 
   function revealAllMines() {
-    for (let r = 0; r < gameState.rows; r++) {
-      for (let c = 0; c < gameState.cols; c++) {
-        if (gameState.board[r][c].type === 'mine') {
-          gameState.board[r][c].state = 'opened';
+    for (let row = 0; row < gameState.rows; row++) {
+      for (let col = 0; col < gameState.cols; col++) {
+        if (board[row][col].type === CELL_TYPE.MINE) {
+          board[row][col].state = CELL_STATE.OPENED;
         }
       }
     }
   }
 
   function openCell(row, col) {
-    const cell = gameState.board[row][col];
-    if (cell.state === 'opened' || cell.state === 'flagged') return;
+    const cell = board[row][col];
+    if (cell.state === CELL_STATE.OPENED || cell.state === CELL_STATE.FLAGGED) {
+      return;
+    }
 
-    cell.state = 'opened';
+    cell.state = CELL_STATE.OPENED;
 
-    if (cell.neighborMines === 0 && cell.type !== 'mine') {
-      for (let dr = -1; dr <= 1; dr++) {
-        for (let dc = -1; dc <= 1; dc++) {
-          if (dr === 0 && dc === 0) continue;
-          const nr = row + dr;
-          const nc = col + dc;
+    if (cell.type === CELL_TYPE.MINE) {
+      cell.exploded = true;
+      gameState.status = GAME_STATUS.LOSE;
+      stopGame();
+      return;
+    }
+
+    if (cell.neighborMines === 0) {
+      for (let rowOffset = -1; rowOffset <= 1; rowOffset++) {
+        for (let colOffset = -1; colOffset <= 1; colOffset++) {
+          if (rowOffset === 0 && colOffset === 0) continue;
+          const neighborRow = row + rowOffset;
+          const neighborCol = col + colOffset;
           if (
-            nr >= 0 &&
-            nr < gameState.rows &&
-            nc >= 0 &&
-            nc < gameState.cols
+            neighborRow >= 0 &&
+            neighborRow < gameState.rows &&
+            neighborCol >= 0 &&
+            neighborCol < gameState.cols
           ) {
-            if (gameState.board[nr][nc].state === 'closed') {
-              openCell(nr, nc);
+            if (board[neighborRow][neighborCol].state === CELL_STATE.CLOSED) {
+              openCell(neighborRow, neighborCol);
             }
           }
         }
@@ -156,14 +197,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function toggleFlag(row, col) {
-    if (gameState.status !== 'process') return;
-    const cell = gameState.board[row][col];
-    if (cell.state === 'opened') return;
+    if (gameState.status !== GAME_STATUS.PROCESS) return;
+    const cell = board[row][col];
+    if (cell.state === CELL_STATE.OPENED) return;
 
-    if (cell.state === 'closed') {
-      cell.state = 'flagged';
-    } else if (cell.state === 'flagged') {
-      cell.state = 'closed';
+    if (cell.state === CELL_STATE.CLOSED) {
+      cell.state = CELL_STATE.FLAGGED;
+    } else if (cell.state === CELL_STATE.FLAGGED) {
+      cell.state = CELL_STATE.CLOSED;
     }
 
     const remaining = updateMinesCounter();
@@ -171,11 +212,14 @@ document.addEventListener('DOMContentLoaded', () => {
     renderBoard();
   }
 
-  function checkWinCondition() {
-    for (let r = 0; r < gameState.rows; r++) {
-      for (let c = 0; c < gameState.cols; c++) {
-        const cell = gameState.board[r][c];
-        if (cell.type === 'empty' && cell.state !== 'opened') {
+  function checkWinCondition(targetBoard) {
+    const rowsCount = targetBoard.length;
+    const colsCount = rowsCount > 0 ? targetBoard[0].length : 0;
+
+    for (let row = 0; row < rowsCount; row++) {
+      for (let col = 0; col < colsCount; col++) {
+        const cell = targetBoard[row][col];
+        if (cell.type === CELL_TYPE.EMPTY && cell.state !== CELL_STATE.OPENED) {
           return false;
         }
       }
@@ -184,31 +228,30 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function handleCellClick(row, col) {
-    if (gameState.status !== 'process') return;
-    const cell = gameState.board[row][col];
-    if (cell.state === 'opened' || cell.state === 'flagged') return;
+    if (gameState.status !== GAME_STATUS.PROCESS) return;
+    const cell = board[row][col];
+    if (cell.state === CELL_STATE.OPENED || cell.state === CELL_STATE.FLAGGED) {
+      return;
+    }
 
     startTimer();
 
-    if (cell.type === 'mine') {
-      cell.state = 'opened';
-      gameState.status = 'lose';
-      gameState.explodedCell = { row, col };
-      stopGame();
+    if (cell.type === CELL_TYPE.MINE) {
+      openCell(row, col);
       revealAllMines();
-      updateStatus('Гра закінчена! Ви підірвалися на міні.', 'lose');
+      updateStatus('Гра закінчена! Ви підірвалися на міні.', GAME_STATUS.LOSE);
       renderBoard();
       return;
     }
 
     openCell(row, col);
 
-    if (checkWinCondition()) {
-      gameState.status = 'win';
+    if (checkWinCondition(board)) {
+      gameState.status = GAME_STATUS.WIN;
       stopGame();
       updateStatus(
         `Перемога! Усі безпечні клітинки відкрито за ${gameState.gameTime} с.`,
-        'win',
+        GAME_STATUS.WIN,
       );
     }
 
@@ -220,76 +263,78 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderBoard() {
-    const activeEl = document.activeElement;
+    const activeElement = document.activeElement;
     const focusedRow =
-      activeEl && activeEl.dataset ? activeEl.dataset.row : null;
+      activeElement && activeElement.dataset ? activeElement.dataset.row : null;
     const focusedCol =
-      activeEl && activeEl.dataset ? activeEl.dataset.col : null;
+      activeElement && activeElement.dataset ? activeElement.dataset.col : null;
 
     gridContainer.innerHTML = '';
 
-    for (let r = 0; r < gameState.rows; r++) {
-      for (let c = 0; c < gameState.cols; c++) {
-        const cellData = gameState.board[r][c];
-        const cellBtn = document.createElement('button');
-        cellBtn.type = 'button';
-        cellBtn.className = 'cell';
-        cellBtn.dataset.row = String(r);
-        cellBtn.dataset.col = String(c);
+    for (let row = 0; row < gameState.rows; row++) {
+      for (let col = 0; col < gameState.cols; col++) {
+        const cellData = board[row][col];
+        const cellButton = document.createElement('button');
+        cellButton.type = 'button';
+        cellButton.className = 'cell';
+        cellButton.dataset.row = String(row);
+        cellButton.dataset.col = String(col);
 
-        const posLabel = `рядок ${r + 1}, колонка ${c + 1}`;
+        const positionLabel = `рядок ${row + 1}, колонка ${col + 1}`;
 
-        if (cellData.state === 'closed') {
-          cellBtn.classList.add('closed');
-          cellBtn.setAttribute('aria-label', `Закрита клітинка, ${posLabel}`);
-        } else if (cellData.state === 'flagged') {
-          cellBtn.classList.add('closed', 'flagged');
-          cellBtn.innerHTML = '&#9873;';
-          cellBtn.setAttribute(
+        if (cellData.state === CELL_STATE.CLOSED) {
+          cellButton.classList.add(CELL_STATE.CLOSED);
+          cellButton.setAttribute(
             'aria-label',
-            `Клітинка з прапорцем, ${posLabel}`,
+            `Закрита клітинка, ${positionLabel}`,
           );
-        } else if (cellData.state === 'opened') {
-          cellBtn.classList.add('open');
-          if (cellData.type === 'mine') {
-            const isExploded =
-              gameState.explodedCell &&
-              gameState.explodedCell.row === r &&
-              gameState.explodedCell.col === c;
-            if (isExploded) {
-              cellBtn.classList.add('mine-exploded');
-              cellBtn.innerHTML = '&#10038;';
-              cellBtn.setAttribute('aria-label', `Підірвана міна, ${posLabel}`);
+        } else if (cellData.state === CELL_STATE.FLAGGED) {
+          cellButton.classList.add(CELL_STATE.CLOSED, CELL_STATE.FLAGGED);
+          cellButton.innerHTML = '&#9873;';
+          cellButton.setAttribute(
+            'aria-label',
+            `Клітинка з прапорцем, ${positionLabel}`,
+          );
+        } else if (cellData.state === CELL_STATE.OPENED) {
+          cellButton.classList.add('open');
+          if (cellData.type === CELL_TYPE.MINE) {
+            if (cellData.exploded) {
+              cellButton.classList.add('mine-exploded');
+              cellButton.innerHTML = '&#10038;';
+              cellButton.setAttribute(
+                'aria-label',
+                `Підірвана міна, ${positionLabel}`,
+              );
             } else {
-              cellBtn.classList.add('mine');
-              cellBtn.innerHTML = '&#9673;';
-              cellBtn.setAttribute('aria-label', `Міна, ${posLabel}`);
+              cellButton.classList.add('mine');
+              cellButton.innerHTML = '&#9673;';
+              cellButton.setAttribute('aria-label', `Міна, ${positionLabel}`);
             }
           } else if (cellData.neighborMines > 0) {
-            cellBtn.classList.add(`num-${cellData.neighborMines}`);
-            cellBtn.textContent = String(cellData.neighborMines);
-            cellBtn.setAttribute(
+            cellButton.classList.add(`num-${cellData.neighborMines}`);
+            cellButton.textContent = String(cellData.neighborMines);
+            cellButton.setAttribute(
               'aria-label',
-              `Відкрита клітинка, навколо мін: ${cellData.neighborMines}, ${posLabel}`,
+              `Відкрита клітинка, навколо мін: ${cellData.neighborMines}, ${positionLabel}`,
             );
           } else {
-            cellBtn.setAttribute(
+            cellButton.setAttribute(
               'aria-label',
-              `Відкрита порожня клітинка, ${posLabel}`,
+              `Відкрита порожня клітинка, ${positionLabel}`,
             );
           }
         }
 
-        cellBtn.addEventListener('click', () => handleCellClick(r, c));
-        cellBtn.addEventListener('contextmenu', (e) => {
-          e.preventDefault();
-          handleCellRightClick(r, c);
+        cellButton.addEventListener('click', () => handleCellClick(row, col));
+        cellButton.addEventListener('contextmenu', (event) => {
+          event.preventDefault();
+          handleCellRightClick(row, col);
         });
 
-        gridContainer.appendChild(cellBtn);
+        gridContainer.appendChild(cellButton);
 
-        if (focusedRow === String(r) && focusedCol === String(c)) {
-          cellBtn.focus();
+        if (focusedRow === String(row) && focusedCol === String(col)) {
+          cellButton.focus();
         }
       }
     }
@@ -297,15 +342,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function initGame() {
     stopGame();
-    gameState.status = 'process';
+    gameState.status = GAME_STATUS.PROCESS;
     gameState.gameTime = 0;
-    gameState.explodedCell = null;
-    timerElement.innerHTML = '<span class="icon">&#9201;</span> 000';
-    gameState.board = generateField(
-      gameState.rows,
-      gameState.cols,
-      gameState.minesCount,
-    );
+    renderTimer();
+    board = generateField(gameState.rows, gameState.cols, gameState.minesCount);
     const remaining = updateMinesCounter();
     updateStatus(`Гра триває. Залишилось мін: ${remaining}`);
     renderBoard();
