@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minesweeper</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="game-container">
+      <header class="game-header">
+        <div class="counter" aria-label="Кількість мін">
+          <span class="icon">&#9873;</span> 010
+        </div>
+        <button class="restart-btn" type="button" aria-label="Нова гра">
+          &#8635;
+        </button>
+        <div class="timer" aria-label="Час">
+          <span class="icon">&#9201;</span> 000
+        </div>
+      </header>
+
+      <div
+        id="game-status"
+        class="game-status"
+        role="status"
+        aria-live="polite"
+      >
+        Гра триває. Залишилось мін: 10
+      </div>
+
+      <main class="game-grid" aria-label="Ігрове поле Minesweeper"></main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
