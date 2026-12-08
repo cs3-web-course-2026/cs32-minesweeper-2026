@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minesweeper UI - Лабораторна робота №1</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <main class="game-container">
+    <header class="game-header">
+      <div class="status-box">
+        <span class="label">Прапорці:</span>
+        <span id="flag-count" class="counter">010</span>
+      </div>
+
+      <button class="reset-button" aria-label="Почати нову гру">🙂</button>
+
+      <div class="status-box">
+        <span class="label">Час:</span>
+        <span id="timer" class="counter">000</span>
+      </div>
+    </header>
+
+    <section class="game-board">
+      <button class="cell closed"></button>
+      <button class="cell closed"></button>
+      <button class="cell opened empty"></button>
+      <button class="cell opened num-1">1</button>
+      <button class="cell opened num-2">2</button>
+      <button class="cell opened num-3">3</button>
+
+      <button class="cell opened num-4">4</button>
+      <button class="cell flagged"></button>
+      <button class="cell flagged mine-correct"></button>
+      <button class="cell flagged mine-wrong"></button>
+      <button class="cell closed"></button>
+      <button class="cell closed"></button>
+
+      <button class="cell opened mine"></button>
+      <button class="cell opened mine-exploded"></button>
+      <button class="cell closed"></button>
+      <button class="cell closed"></button>
+      <button class="cell closed"></button>
+      <button class="cell closed"></button>
+
+      <button class="cell closed"></button>
+      <button class="cell closed"></button>
+      <button class="cell closed"></button>
+      <button class="cell closed"></button>
+      <button class="cell closed"></button>
+      <button class="cell closed"></button>
+
+      <button class="cell closed"></button>
+      <button class="cell closed"></button>
+      <button class="cell closed"></button>
+      <button class="cell closed"></button>
+      <button class="cell closed"></button>
+      <button class="cell closed"></button>
+
+      <button class="cell closed"></button>
+      <button class="cell closed"></button>
+      <button class="cell closed"></button>
+      <button class="cell closed"></button>
+      <button class="cell closed"></button>
+      <button class="cell closed"></button>
+    </section>
+  </main>
+
+</body>
+</html>
