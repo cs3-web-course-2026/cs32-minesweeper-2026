@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minesweeper UI - Лабораторна робота №1</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <main class="game-container">
+    <header class="game-header">
+      <div class="status-box">
+        <span class="label">Прапорці:</span>
+        <span id="flag-count" class="counter">010</span>
+      </div>
+
+      <button type="button" class="reset-button" aria-label="Почати нову гру">🙂</button>
+
+      <div class="status-box">
+        <span class="label">Час:</span>
+        <span id="timer" class="counter">000</span>
+      </div>
+    </header>
+
+    <section class="game-board" aria-label="Ігрове поле">
+      <button type="button" class="cell closed" aria-label="Рядок 1, стовпець 1: закрита клітинка"></button>
+      <button type="button" class="cell closed" aria-label="Рядок 1, стовпець 2: закрита клітинка"></button>
+      <button type="button" class="cell opened empty" aria-label="Рядок 1, стовпець 3: відкрита порожня клітинка"></button>
+      <button type="button" class="cell opened num-1" aria-label="Рядок 1, стовпець 4: 1 міна поруч">1</button>
+      <button type="button" class="cell opened num-2" aria-label="Рядок 1, стовпець 5: 2 міни поруч">2</button>
+      <button type="button" class="cell opened num-3" aria-label="Рядок 1, стовпець 6: 3 міни поруч">3</button>
+
+      <button type="button" class="cell opened num-4" aria-label="Рядок 2, стовпець 1: 4 міни поруч">4</button>
+      <button type="button" class="cell flagged" aria-label="Рядок 2, стовпець 2: позначено прапорцем"></button>
+      <button type="button" class="cell flagged mine-correct" aria-label="Рядок 2, стовпець 3: прапорець на правильній міні"></button>
+      <button type="button" class="cell flagged mine-wrong" aria-label="Рядок 2, стовпець 4: помилковий прапорець"></button>
+      <button type="button" class="cell closed" aria-label="Рядок 2, стовпець 5: закрита клітинка"></button>
+      <button type="button" class="cell closed" aria-label="Рядок 2, стовпець 6: закрита клітинка"></button>
+
+      <button type="button" class="cell opened mine" aria-label="Рядок 3, стовпець 1: міна"></button>
+      <button type="button" class="cell opened mine-exploded" aria-label="Рядок 3, стовпець 2: вибух міни"></button>
+      <button type="button" class="cell closed" aria-label="Рядок 3, стовпець 3: закрита клітинка"></button>
+      <button type="button" class="cell closed" aria-label="Рядок 3, стовпець 4: закрита клітинка"></button>
+      <button type="button" class="cell closed" aria-label="Рядок 3, стовпець 5: закрита клітинка"></button>
+      <button type="button" class="cell closed" aria-label="Рядок 3, стовпець 6: закрита клітинка"></button>
+
+      <button type="button" class="cell closed" aria-label="Рядок 4, стовпець 1: закрита клітинка"></button>
+      <button type="button" class="cell closed" aria-label="Рядок 4, стовпець 2: закрита клітинка"></button>
+      <button type="button" class="cell closed" aria-label="Рядок 4, стовпець 3: закрита клітинка"></button>
+      <button type="button" class="cell closed" aria-label="Рядок 4, стовпець 4: закрита клітинка"></button>
+      <button type="button" class="cell closed" aria-label="Рядок 4, стовпець 5: закрита клітинка"></button>
+      <button type="button" class="cell closed" aria-label="Рядок 4, стовпець 6: закрита клітинка"></button>
+
+      <button type="button" class="cell closed" aria-label="Рядок 5, стовпець 1: закрита клітинка"></button>
+      <button type="button" class="cell closed" aria-label="Рядок 5, стовпець 2: закрита клітинка"></button>
+      <button type="button" class="cell closed" aria-label="Рядок 5, стовпець 3: закрита клітинка"></button>
+      <button type="button" class="cell closed" aria-label="Рядок 5, стовпець 4: закрита клітинка"></button>
+      <button type="button" class="cell closed" aria-label="Рядок 5, стовпець 5: закрита клітинка"></button>
+      <button type="button" class="cell closed" aria-label="Рядок 5, стовпець 6: закрита клітинка"></button>
+
+      <button type="button" class="cell closed" aria-label="Рядок 6, стовпець 1: закрита клітинка"></button>
+      <button type="button" class="cell closed" aria-label="Рядок 6, стовпець 2: закрита клітинка"></button>
+      <button type="button" class="cell closed" aria-label="Рядок 6, стовпець 3: закрита клітинка"></button>
+      <button type="button" class="cell closed" aria-label="Рядок 6, стовпець 4: закрита клітинка"></button>
+      <button type="button" class="cell closed" aria-label="Рядок 6, стовпець 5: закрита клітинка"></button>
+      <button type="button" class="cell closed" aria-label="Рядок 6, стовпець 6: закрита клітинка"></button>
+    </section>
+  </main>
+
+</body>
+</html>
