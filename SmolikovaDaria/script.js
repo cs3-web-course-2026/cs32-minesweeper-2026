@@ -1,131 +1,291 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+// Глобальний стан гри
+let board = [];
+let rows = 10;
+let cols = 10;
+let totalMines = 15;
+let flagsPlaced = 0;
+let gameOver = false;
+let gameWon = false;
+let firstClick = true;
+let timer = 0;
+let timerInterval = null;
+
+// Елементи DOM
+let boardElement;
+let flagCountElement;
+let timerElement;
+let resetButtonElement;
+let statusElement;
+
+document.addEventListener('DOMContentLoaded', () => {
+  boardElement = document.querySelector('.game-board');
+  flagCountElement = document.getElementById('flag-count');
+  timerElement = document.getElementById('timer');
+  resetButtonElement = document.querySelector('.reset-button');
+  statusElement = document.querySelector('.game-status');
+
+  initGame(10, 10, 15);
+  bindEvents();
+});
+
+function initGame(r = 10, c = 10, m = 15) {
+  rows = r;
+  cols = c;
+  totalMines = m;
+  flagsPlaced = 0;
+  gameOver = false;
+  gameWon = false;
+  firstClick = true;
+
+  stopTimer();
+  timer = 0;
+  updateTimerDisplay();
+  updateFlagDisplay();
+
+  if (statusElement) statusElement.textContent = '';
+  if (resetButtonElement) resetButtonElement.textContent = '🙂';
+
+  // Встановлюємо розмір сітки CSS
+  boardElement.style.setProperty('--board-cols', cols);
+  boardElement.style.setProperty('--board-rows', rows);
+
+  // Створюємо матрицю клітинок
+  board = [];
+  for (let row = 0; row < rows; row++) {
+    const boardRow = [];
+    for (let col = 0; col < cols; col++) {
+      boardRow.push({
+        row,
+        col,
+        type: 'empty',
+        neighborMines: 0,
+        isRevealed: false,
+        isFlagged: false
+      });
+    }
+    board.push(boardRow);
+  }
+
+  renderBoard();
 }
 
-body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #e3e8ec;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  padding: 20px;
+function placeMines(initialRow, initialCol) {
+  let placed = 0;
+  while (placed < totalMines) {
+    const r = Math.floor(Math.random() * rows);
+    const c = Math.floor(Math.random() * cols);
+
+    // Не ставимо міну на першу відкриту клітинку та її сусідів
+    const isInitialArea = Math.abs(r - initialRow) <= 1 && Math.abs(c - initialCol) <= 1;
+
+    if (board[r][c].type !== 'mine' && !isInitialArea) {
+      board[r][c].type = 'mine';
+      placed++;
+    }
+  }
+
+  // Обчислюємо кількість мін-сусідів
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      if (board[r][c].type === 'mine') continue;
+
+      let count = 0;
+      for (let dr = -1; dr <= 1; dr++) {
+        for (let dc = -1; dc <= 1; dc++) {
+          const nr = r + dr;
+          const nc = c + dc;
+          if (nr >= 0 && nr < rows && nc >= 0 && nc < cols) {
+            if (board[nr][nc].type === 'mine') count++;
+          }
+        }
+      }
+      board[r][c].neighborMines = count;
+    }
+  }
 }
 
-.game-container {
-  background-color: #c0c6ca;
-  border: 3px solid;
-  border-color: #ffffff #7b8084 #7b8084 #ffffff;
-  padding: 12px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-  display: inline-block;
+function renderBoard() {
+  boardElement.innerHTML = '';
+
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const cellData = board[r][c];
+      const cellEl = document.createElement('div');
+      cellEl.classList.add('cell');
+      cellEl.dataset.row = r;
+      cellEl.dataset.col = c;
+
+      if (cellData.isRevealed) {
+        cellEl.classList.add('revealed');
+        if (cellData.type === 'mine') {
+          cellEl.textContent = '💣';
+          cellEl.classList.add('mine-exploded');
+        } else if (cellData.neighborMines > 0) {
+          cellEl.textContent = cellData.neighborMines;
+          cellEl.classList.add(`num-${cellData.neighborMines}`);
+        }
+      } else if (cellData.isFlagged) {
+        cellEl.textContent = '🚩';
+      }
+
+      boardElement.appendChild(cellEl);
+    }
+  }
 }
 
-.game-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: #c0c6ca;
-  border: 2px solid;
-  border-color: #7b8084 #ffffff #ffffff #7b8084;
-  padding: 8px 12px;
-  margin-bottom: 12px;
+function bindEvents() {
+  boardElement.addEventListener('click', (e) => {
+    const cellEl = e.target.closest('.cell');
+    if (!cellEl || gameOver || gameWon) return;
+
+    const r = parseInt(cellEl.dataset.row);
+    const c = parseInt(cellEl.dataset.col);
+
+    handleLeftClick(r, c);
+  });
+
+  boardElement.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    const cellEl = e.target.closest('.cell');
+    if (!cellEl || gameOver || gameWon) return;
+
+    const r = parseInt(cellEl.dataset.row);
+    const c = parseInt(cellEl.dataset.col);
+
+    handleRightClick(r, c);
+  });
+
+  if (resetButtonElement) {
+    resetButtonElement.addEventListener('click', () => {
+      initGame(rows, cols, totalMines);
+    });
+  }
 }
 
-.status-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+function handleLeftClick(r, c) {
+  const cell = board[r][c];
+  if (cell.isRevealed || cell.isFlagged) return;
+
+  if (firstClick) {
+    firstClick = false;
+    placeMines(r, c);
+    startTimer();
+  }
+
+  if (cell.type === 'mine') {
+    cell.isRevealed = true;
+    handleGameOver(false);
+    return;
+  }
+
+  openCellRecursive(r, c);
+  checkWinCondition();
+  renderBoard();
 }
 
-.status-box .label {
-  font-size: 10px;
-  font-weight: bold;
-  text-transform: uppercase;
-  color: #333;
-  margin-bottom: 2px;
+function handleRightClick(r, c) {
+  const cell = board[r][c];
+  if (cell.isRevealed) return;
+
+  if (cell.isFlagged) {
+    cell.isFlagged = false;
+    flagsPlaced--;
+  } else {
+    if (flagsPlaced < totalMines) {
+      cell.isFlagged = true;
+      flagsPlaced++;
+    }
+  }
+
+  updateFlagDisplay();
+  renderBoard();
 }
 
-.counter {
-  background-color: #000;
-  color: #ff0000;
-  font-family: 'Courier New', Courier, monospace;
-  font-size: 22px;
-  font-weight: bold;
-  padding: 2px 6px;
-  border: 1px solid #7b8084;
-  letter-spacing: 2px;
+function openCellRecursive(r, c) {
+  if (r < 0 || r >= rows || c < 0 || c >= cols) return;
+  const cell = board[r][c];
+  if (cell.isRevealed || cell.isFlagged || cell.type === 'mine') return;
+
+  cell.isRevealed = true;
+
+  if (cell.neighborMines === 0) {
+    for (let dr = -1; dr <= 1; dr++) {
+      for (let dc = -1; dc <= 1; dc++) {
+        if (dr !== 0 || dc !== 0) {
+          openCellRecursive(r + dr, c + dc);
+        }
+      }
+    }
+  }
 }
 
-.reset-button {
-  width: 36px;
-  height: 36px;
-  font-size: 20px;
-  background-color: #c0c6ca;
-  border: 2px solid;
-  border-color: #ffffff #7b8084 #7b8084 #ffffff;
-  cursor: pointer;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  outline: none;
+function checkWinCondition() {
+  let unrevealedSafeCells = 0;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const cell = board[r][c];
+      if (cell.type !== 'mine' && !cell.isRevealed) {
+        unrevealedSafeCells++;
+      }
+    }
+  }
+
+  if (unrevealedSafeCells === 0) {
+    handleGameOver(true);
+  }
 }
 
-.reset-button:active {
-  border-color: #7b8084 #ffffff #ffffff #7b8084;
+function handleGameOver(isWin) {
+  stopTimer();
+  gameOver = !isWin;
+  gameWon = isWin;
+
+  // Відкриваємо всі міни
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      if (board[r][c].type === 'mine') {
+        board[r][c].isRevealed = true;
+      }
+    }
+  }
+
+  renderBoard();
+
+  if (isWin) {
+    if (resetButtonElement) resetButtonElement.textContent = '😎';
+    if (statusElement) statusElement.textContent = 'Вітаємо! Ви виграли!';
+  } else {
+    if (resetButtonElement) resetButtonElement.textContent = '😵';
+    if (statusElement) statusElement.textContent = 'Поразка! Ви натрапили на міну.';
+  }
 }
 
-.game-board {
-  display: grid;
-  grid-template-columns: repeat(var(--board-cols, 10), 30px);
-  grid-template-rows: repeat(var(--board-rows, 10), 30px);
-  gap: 0;
-  border: 3px solid;
-  border-color: #7b8084 #ffffff #ffffff #7b8084;
-  background-color: #7b8084;
+function startTimer() {
+  stopTimer();
+  timer = 0;
+  timerInterval = setInterval(() => {
+    timer++;
+    if (timer > 999) timer = 999;
+    updateTimerDisplay();
+  }, 1000);
 }
 
-.cell {
-  width: 30px;
-  height: 30px;
-  background-color: #c0c6ca;
-  border: 2px solid;
-  border-color: #ffffff #7b8084 #7b8084 #ffffff;
-  font-weight: bold;
-  font-size: 16px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  user-select: none;
+function stopTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
 }
 
-.cell.revealed {
-  background-color: #d1d5d8;
-  border: 1px solid #999;
-  cursor: default;
+function updateTimerDisplay() {
+  if (timerElement) {
+    timerElement.textContent = String(timer).padStart(3, '0');
+  }
 }
 
-.cell.mine-exploded {
-  background-color: #ff4d4d;
-}
-
-.cell.num-1 { color: #0000ff; }
-.cell.num-2 { color: #008000; }
-.cell.num-3 { color: #ff0000; }
-.cell.num-4 { color: #000080; }
-.cell.num-5 { color: #800000; }
-.cell.num-6 { color: #008080; }
-.cell.num-7 { color: #000000; }
-.cell.num-8 { color: #808080; }
-
-.game-status {
-  margin-top: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  text-align: center;
-  color: #222;
-  min-height: 18px;
+function updateFlagDisplay() {
+  if (flagCountElement) {
+    const remaining = totalMines - flagsPlaced;
+    flagCountElement.textContent = String(Math.max(0, remaining)).padStart(3, '0');
+  }
 }

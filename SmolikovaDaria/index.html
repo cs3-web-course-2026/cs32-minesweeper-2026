@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minesweeper - Практична робота №2</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <main class="game-container">
+    <header class="game-header">
+      <div class="status-box">
+        <span class="label">Прапорці:</span>
+        <span id="flag-count" class="counter">015</span>
+      </div>
+
+      <button type="button" class="reset-button" aria-label="Почати нову гру">🙂</button>
+
+      <div class="status-box">
+        <span class="label">Час:</span>
+        <span id="timer" class="counter">000</span>
+      </div>
+    </header>
+
+    <section class="game-board" aria-label="Ігрове поле"></section>
+    <p class="game-status" aria-live="polite"></p>
+  </main>
+
+</body>
+</html>
