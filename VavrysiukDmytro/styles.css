@@ -9,6 +9,7 @@
   --closed: #b9c8b5;
   --open: #efeee5;
   --red: #ae3728;
+  --cell-font-size: clamp(0.88rem, 5vw, 1.2rem);
   --mono: ui-monospace, consolas, 'Liberation Mono', monospace;
 }
 
@@ -73,7 +74,7 @@ body {
 }
 
 .intro {
-  padding: 16px 0 20px;
+  padding: 16px 0 14px;
 }
 
 .eyebrow {
@@ -82,6 +83,10 @@ body {
   font-weight: 700;
   color: var(--muted);
   letter-spacing: 0.12em;
+}
+
+.intro .eyebrow {
+  margin-bottom: 10px;
 }
 
 .eyebrow i {
@@ -100,8 +105,9 @@ p {
 
 h1 {
   margin-bottom: 0;
+  font-family: Arial, sans-serif;
   font-size: clamp(3.2rem, 8vw, 4.6rem);
-  line-height: 0.96;
+  line-height: 1.15;
   letter-spacing: -0.07em;
 }
 
@@ -143,11 +149,24 @@ h2 {
 }
 
 .status {
-  border: 1px solid #d6a899;
+  border: 1px solid #a3b3a0;
   padding: 4px 7px;
+  color: #2e503a;
+  background: #e0ebd9;
+  font: 700 0.65rem/1.2 var(--mono);
+  text-align: center;
+}
+
+.status[data-status='win'] {
+  border-color: #809e80;
+  color: #1c432c;
+  background: #cde7c9;
+}
+
+.status[data-status='lose'] {
+  border-color: #d6a899;
   color: #832c20;
   background: #f9e5db;
-  font: 700 0.65rem/1.2 var(--mono);
 }
 
 .controls {
@@ -173,7 +192,7 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 
-button {
+.control-button {
   padding: 0.66rem 0.78rem;
   border: 1px solid var(--ink);
   background: var(--ink);
@@ -184,12 +203,11 @@ button {
   cursor: pointer;
 }
 
-button:hover {
+.control-button:hover {
   background: #35493f;
 }
 
-button:focus-visible,
-a:focus-visible {
+button:focus-visible {
   outline: 3px solid #aa3c26;
   outline-offset: 3px;
 }
@@ -203,36 +221,46 @@ a:focus-visible {
   background: #7f8c7f;
 }
 
-.tile,
+.cell-button,
 .sample {
   position: relative;
   text-align: center;
   color: var(--ink);
   background: var(--open);
-  font: 750 1.2rem/1 var(--mono);
+  font: 750 var(--cell-font-size)/1 var(--mono);
 }
 
 .tile {
   padding: 0;
 }
 
-.tile::before {
-  content: '';
-  display: block;
-  padding-top: 100%;
-}
-
-.tile > span {
-  position: absolute;
-  inset: 0;
+.cell-button {
   display: grid;
   place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.cell-button[aria-disabled='true'] {
+  cursor: default;
+}
+
+.cell-button[aria-disabled='false']:hover {
+  filter: brightness(1.07);
+}
+
+.cell-button:focus-visible {
+  outline-offset: -3px;
+  z-index: 1;
 }
 
 .closed,
 .flag,
-.wrong,
-body:has(#fresh-state:popover-open) .tile {
+.wrong {
   background: var(--closed);
   box-shadow:
     inset 2px 2px #d9e2cf,
@@ -253,6 +281,26 @@ body:has(#fresh-state:popover-open) .tile {
 
 .n3 {
   color: #933c30;
+}
+
+.n4 {
+  color: #674180;
+}
+
+.n5 {
+  color: #88522a;
+}
+
+.n6 {
+  color: #186160;
+}
+
+.n7 {
+  color: #24362d;
+}
+
+.n8 {
+  color: #4c5056;
 }
 
 .flag {
@@ -294,24 +342,16 @@ body:has(#fresh-state:popover-open) .tile {
   font: 0.65rem/1.4 var(--mono);
 }
 
-.show-example {
-  border: 0;
-  padding: 0.25rem 0;
-  background: transparent;
-  color: #355744;
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.show-example:hover {
-  background: transparent;
+.flag-mode {
+  background: var(--panel);
   color: var(--ink);
+  font-size: 0.7rem;
+  white-space: nowrap;
 }
 
-#fresh-state {
-  padding: 0;
-  border: 0;
+.flag-mode:hover,
+.flag-mode[aria-pressed='true'] {
+  background: #d3e6d0;
 }
 
 .key {
@@ -370,33 +410,6 @@ body:has(#fresh-state:popover-open) .tile {
   color: var(--muted);
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* Перемикання демонстрації на початковий вигляд без JavaScript. */
-.fresh,
-body:has(#fresh-state:popover-open) .initial,
-body:has(#fresh-state:popover-open) .tile > span,
-body:has(#fresh-state:popover-open) .tile.wrong::after {
-  display: none;
-}
-
-body:has(#fresh-state:popover-open) .fresh {
-  display: inline;
-}
-
-body:has(#fresh-state:popover-open) .status {
-  border-color: #a3b3a0;
-  color: #2e503a;
-  background: #e0ebd9;
-}
-
 @media (width <= 640px) {
   .sheet {
     max-width: 500px;
@@ -433,7 +446,7 @@ body:has(#fresh-state:popover-open) .status {
     font-size: 0.62rem;
   }
 
-  button {
+  .control-button {
     padding: 0.65rem 0.48rem;
   }
 }
