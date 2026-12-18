@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Сапер · Практикум №2</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="sheet">
+      <header class="masthead">
+        <span><b class="emblem" aria-hidden="true">✸</b> МІННЕ ПОЛЕ</span
+        ><span>ПРАКТИКУМ / 02</span>
+      </header>
+      <header class="intro">
+        <div>
+          <p class="eyebrow"><i aria-hidden="true"></i> ЛОГІЧНА ГРА</p>
+          <h1>Сапер</h1>
+        </div>
+        <p class="intro-note">
+          <span id="board-size"></span><br /><strong id="mine-total"></strong>
+        </p>
+      </header>
+      <div class="layout">
+        <section class="panel" aria-labelledby="field-title">
+          <header class="game-header">
+            <div class="panel-head">
+              <h2 id="field-title">Ігрове поле</h2>
+              <span
+                class="status"
+                id="game-status"
+                role="status"
+                aria-live="polite"
+              ></span>
+            </div>
+            <div class="controls">
+              <div class="meter">
+                <span class="meter-label">Таймер</span>
+                <strong id="timer">00:00</strong>
+              </div>
+              <div class="meter">
+                <span class="meter-label" id="flag-label"
+                  >Прапорці · залишок</span
+                >
+                <strong
+                  id="flag-counter"
+                  role="status"
+                  aria-live="polite"
+                  aria-labelledby="flag-label"
+                  >00</strong
+                >
+              </div>
+              <button class="control-button" type="button" id="restart">
+                <span aria-hidden="true">↻</span> Нова гра
+              </button>
+            </div>
+          </header>
+          <table id="board" class="board"></table>
+          <noscript
+            ><p class="tip">
+              Щоб грати, увімкніть JavaScript у браузері.
+            </p></noscript
+          >
+          <div class="field-foot">
+            <span>Клік: відкрити<br />Правий клік або F: прапорець</span>
+            <button
+              class="control-button flag-mode"
+              type="button"
+              id="flag-mode"
+              aria-pressed="false"
+            >
+              <span aria-hidden="true">⚑</span> Режим прапорців
+            </button>
+          </div>
+        </section>
+        <aside class="key" aria-labelledby="legend-title">
+          <p class="eyebrow">ДОВІДНИК / 02</p>
+          <h2 id="legend-title">Стани клітинок</h2>
+          <ul class="legend">
+            <li>
+              <span class="sample closed" aria-hidden="true"></span>Закрита
+            </li>
+            <li>
+              <span class="sample empty" aria-hidden="true"></span>Відкрита
+            </li>
+            <li>
+              <span class="sample n2" aria-hidden="true">2</span>Кількість мін
+              поруч
+            </li>
+            <li>
+              <span class="sample flag" aria-hidden="true">⚑</span>Прапорець
+            </li>
+            <li>
+              <span class="sample wrong" aria-hidden="true">⚑</span>Хибний
+              прапорець
+            </li>
+            <li><span class="sample mine" aria-hidden="true">✸</span>Міна</li>
+            <li>
+              <span class="sample hit" aria-hidden="true">✸</span>Натиснута міна
+            </li>
+          </ul>
+          <p class="tip">
+            <strong>Як читати поле</strong>Число показує, скільки мін є у восьми
+            сусідніх клітинках. На телефоні увімкніть режим прапорців, щоб
+            позначити клітинку дотиком.
+          </p>
+        </aside>
+      </div>
+      <footer class="page-foot">
+        <span>Логіка та взаємодія</span><span>HTML / CSS / JS</span>
+      </footer>
+    </main>
+  </body>
+</html>
