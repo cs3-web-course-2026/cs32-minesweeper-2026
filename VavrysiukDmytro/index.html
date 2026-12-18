@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Сапер · Ігрове поле</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <span id="fresh-state" class="sr-only" popover="manual">Поле скинуто.</span>
+    <main class="sheet">
+      <header class="masthead">
+        <span><b class="emblem" aria-hidden="true">✸</b> МІННЕ ПОЛЕ</span
+        ><span>ПРАКТИКУМ / 01</span>
+      </header>
+      <header class="intro">
+        <div>
+          <p class="eyebrow"><i aria-hidden="true"></i> ЛОГІЧНА ГРА</p>
+          <h1>Сапер</h1>
+        </div>
+        <p class="intro-note">
+          8 × 8 клітинок<br /><strong>07 мін на полі</strong>
+        </p>
+      </header>
+      <div class="layout">
+        <section class="panel" aria-labelledby="field-title">
+          <header class="game-header">
+            <div class="panel-head">
+              <h2 id="field-title">Ігрове поле</h2>
+              <span class="status" role="status" aria-live="polite"
+                ><span class="initial">Міну відкрито</span
+                ><span class="fresh">Нова гра</span></span
+              >
+            </div>
+            <div class="controls">
+              <div class="meter">
+                <span class="meter-label">Таймер</span
+                ><strong
+                  ><span class="initial">00:47</span
+                  ><span class="fresh">00:00</span></strong
+                >
+              </div>
+              <div class="meter">
+                <span class="meter-label">Прапорці · залишок</span
+                ><strong
+                  ><span class="initial">04</span
+                  ><span class="fresh">07</span></strong
+                >
+              </div>
+              <button
+                type="button"
+                popovertarget="fresh-state"
+                popovertargetaction="show"
+              >
+                <span aria-hidden="true">↻</span> Нова гра
+              </button>
+            </div>
+          </header>
+          <table
+            id="board"
+            class="board"
+            aria-label="Ігрове поле, 8 рядків і 8 стовпців"
+          >
+            <caption class="sr-only">
+              <span class="initial">Приклад завершеної партії.</span
+              ><span class="fresh">Нове поле: усі клітинки закриті.</span>
+            </caption>
+            <tbody>
+              <tr>
+                <td class="tile empty">
+                  <span
+                    role="img"
+                    aria-label="Відкрита клітинка без мін поруч"
+                  ></span>
+                </td>
+                <td class="tile empty">
+                  <span
+                    role="img"
+                    aria-label="Відкрита клітинка без мін поруч"
+                  ></span>
+                </td>
+                <td class="tile empty">
+                  <span
+                    role="img"
+                    aria-label="Відкрита клітинка без мін поруч"
+                  ></span>
+                </td>
+                <td class="tile empty">
+                  <span
+                    role="img"
+                    aria-label="Відкрита клітинка без мін поруч"
+                  ></span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+                <td class="tile flag">
+                  <span role="img" aria-label="Прапорець на міні">⚑</span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+              </tr>
+              <tr>
+                <td class="tile empty">
+                  <span
+                    role="img"
+                    aria-label="Відкрита клітинка без мін поруч"
+                  ></span>
+                </td>
+                <td class="tile empty">
+                  <span
+                    role="img"
+                    aria-label="Відкрита клітинка без мін поруч"
+                  ></span>
+                </td>
+                <td class="tile empty">
+                  <span
+                    role="img"
+                    aria-label="Відкрита клітинка без мін поруч"
+                  ></span>
+                </td>
+                <td class="tile empty">
+                  <span
+                    role="img"
+                    aria-label="Відкрита клітинка без мін поруч"
+                  ></span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+              </tr>
+              <tr>
+                <td class="tile empty">
+                  <span
+                    role="img"
+                    aria-label="Відкрита клітинка без мін поруч"
+                  ></span>
+                </td>
+                <td class="tile empty">
+                  <span
+                    role="img"
+                    aria-label="Відкрита клітинка без мін поруч"
+                  ></span>
+                </td>
+                <td class="tile empty">
+                  <span
+                    role="img"
+                    aria-label="Відкрита клітинка без мін поруч"
+                  ></span>
+                </td>
+                <td class="tile empty">
+                  <span
+                    role="img"
+                    aria-label="Відкрита клітинка без мін поруч"
+                  ></span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+                <td class="tile mine">
+                  <span role="img" aria-label="Міна">✸</span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+              </tr>
+              <tr>
+                <td class="tile empty">
+                  <span
+                    role="img"
+                    aria-label="Відкрита клітинка без мін поруч"
+                  ></span>
+                </td>
+                <td class="tile n1">
+                  <span role="img" aria-label="Мін поруч: 1">1</span>
+                </td>
+                <td class="tile n1">
+                  <span role="img" aria-label="Мін поруч: 1">1</span>
+                </td>
+                <td class="tile n1">
+                  <span role="img" aria-label="Мін поруч: 1">1</span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+                <td class="tile wrong">
+                  <span role="img" aria-label="Прапорець на порожній клітинці"
+                    >⚑</span
+                  >
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+              </tr>
+              <tr>
+                <td class="tile empty">
+                  <span
+                    role="img"
+                    aria-label="Відкрита клітинка без мін поруч"
+                  ></span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+                <td class="tile mine">
+                  <span role="img" aria-label="Міна">✸</span>
+                </td>
+                <td class="tile n2">
+                  <span role="img" aria-label="Мін поруч: 2">2</span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+                <td class="tile flag">
+                  <span role="img" aria-label="Прапорець на міні">⚑</span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+              </tr>
+              <tr>
+                <td class="tile empty">
+                  <span
+                    role="img"
+                    aria-label="Відкрита клітинка без мін поруч"
+                  ></span>
+                </td>
+                <td class="tile n1">
+                  <span role="img" aria-label="Мін поруч: 1">1</span>
+                </td>
+                <td class="tile n1">
+                  <span role="img" aria-label="Мін поруч: 1">1</span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+                <td class="tile hit">
+                  <span role="img" aria-label="Натиснута міна">✸</span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+              </tr>
+              <tr>
+                <td class="tile n1">
+                  <span role="img" aria-label="Мін поруч: 1">1</span>
+                </td>
+                <td class="tile n1">
+                  <span role="img" aria-label="Мін поруч: 1">1</span>
+                </td>
+                <td class="tile empty">
+                  <span
+                    role="img"
+                    aria-label="Відкрита клітинка без мін поруч"
+                  ></span>
+                </td>
+                <td class="tile n1">
+                  <span role="img" aria-label="Мін поруч: 1">1</span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+              </tr>
+              <tr>
+                <td class="tile mine">
+                  <span role="img" aria-label="Міна">✸</span>
+                </td>
+                <td class="tile n1">
+                  <span role="img" aria-label="Мін поруч: 1">1</span>
+                </td>
+                <td class="tile empty">
+                  <span
+                    role="img"
+                    aria-label="Відкрита клітинка без мін поруч"
+                  ></span>
+                </td>
+                <td class="tile empty">
+                  <span
+                    role="img"
+                    aria-label="Відкрита клітинка без мін поруч"
+                  ></span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+                <td class="tile closed">
+                  <span role="img" aria-label="Закрита клітинка"></span>
+                </td>
+                <td class="tile mine">
+                  <span role="img" aria-label="Міна">✸</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="field-foot">
+            <span class="initial">Стан: завершена партія</span
+            ><span class="fresh">Стан: закрите поле</span
+            ><button
+              class="show-example"
+              type="button"
+              popovertarget="fresh-state"
+              popovertargetaction="hide"
+            >
+              Показати приклад
+            </button>
+          </div>
+        </section>
+        <aside class="key" aria-labelledby="legend-title">
+          <p class="eyebrow">ДОВІДНИК / 01</p>
+          <h2 id="legend-title">Стани клітинок</h2>
+          <ul class="legend">
+            <li>
+              <span class="sample closed" aria-hidden="true"></span>Закрита
+            </li>
+            <li>
+              <span class="sample empty" aria-hidden="true"></span>Відкрита
+            </li>
+            <li>
+              <span class="sample n2" aria-hidden="true">2</span>Кількість мін
+              поруч
+            </li>
+            <li>
+              <span class="sample flag" aria-hidden="true">⚑</span>Прапорець на
+              міні
+            </li>
+            <li>
+              <span class="sample wrong" aria-hidden="true">⚑</span>Хибний
+              прапорець
+            </li>
+            <li><span class="sample mine" aria-hidden="true">✸</span>Міна</li>
+            <li>
+              <span class="sample hit" aria-hidden="true">✸</span>Натиснута міна
+            </li>
+          </ul>
+          <p class="tip">
+            <strong>Як читати поле</strong>Число показує, скільки мін є у восьми
+            сусідніх клітинках.
+          </p>
+        </aside>
+      </div>
+      <footer class="page-foot">
+        <span>Навчальний макет</span><span>HTML / CSS</span>
+      </footer>
+    </main>
+  </body>
+</html>
