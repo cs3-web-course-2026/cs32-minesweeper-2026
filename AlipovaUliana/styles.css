@@ -1,0 +1,265 @@
+/* ==========================================================================
+   Змінні
+   ========================================================================== */
+:root {
+  --board-columns: 10;
+  --board-rows: 10;
+  --cell-size: clamp(1.625rem, 8vw, 2.25rem);
+  --cell-border-width: 3px;
+  --cell-font-size: 1.125rem;
+  --icon-font-size: 1rem;
+  --display-font-size: 1.25rem;
+  --transition-duration: 0.05s;
+
+  /* Кольори інтерфейсу */
+  --page-bg: #e3e8ee;
+  --panel-bg: #c0c0c0;
+  --opened-bg: #bdbdbd;
+  --border-light: #fff;
+  --border-dark: #808080;
+  --display-bg: #000;
+  --display-color: #f00;
+  --exploded-bg: #f33;
+  --correct-flag-bg: #9fd89f;
+  --focus-color: #0050c8;
+
+  /* Кольори цифр кількості мін поблизу */
+  --color-1: #00f;
+  --color-2: #007b00;
+  --color-3: #c00;
+  --color-4: #00007b;
+  --color-5: #7b0000;
+  --color-6: #007b7b;
+  --color-7: #000;
+  --color-8: #444;
+}
+
+/* ==========================================================================
+   Базові стилі сторінки
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+  background-color: var(--page-bg);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.75rem;
+  border: 3px solid;
+  border-color: var(--border-light) var(--border-dark) var(--border-dark) var(--border-light);
+  background-color: var(--panel-bg);
+  box-shadow: 0 10px 25px rgb(0 0 0 / 15%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: min-content;
+}
+
+button {
+  padding: 0;
+  font: inherit;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Хедер: лічильник прапорців, кнопка старту, таймер
+   ========================================================================== */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid;
+  border-color: var(--border-dark) var(--border-light) var(--border-light) var(--border-dark);
+}
+
+.status-box {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.375rem;
+  border: 1px solid var(--border-dark);
+  border-radius: 2px;
+  background-color: var(--display-bg);
+  color: var(--display-color);
+}
+
+.status-icon {
+  font-size: var(--icon-font-size);
+}
+
+.digital-display {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: var(--display-font-size);
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.restart-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid;
+  border-color: var(--border-light) var(--border-dark) var(--border-dark) var(--border-light);
+  background-color: var(--panel-bg);
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: transform var(--transition-duration) ease;
+}
+
+.restart-button:active {
+  border-color: var(--border-dark) var(--border-light) var(--border-light) var(--border-dark);
+  transform: scale(0.95);
+}
+
+/* ==========================================================================
+   Ігрове поле
+   ========================================================================== */
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(var(--board-columns), var(--cell-size));
+  grid-template-rows: repeat(var(--board-rows), var(--cell-size));
+  border: 3px solid;
+  border-color: var(--border-dark) var(--border-light) var(--border-light) var(--border-dark);
+  background-color: var(--border-dark);
+  user-select: none;
+}
+
+.game-message {
+  margin: 0;
+  padding: 0.375rem 0.5rem;
+  border: 2px solid;
+  border-color: var(--border-dark) var(--border-light) var(--border-light) var(--border-dark);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Стани клітинок
+   ========================================================================== */
+
+/* Закрита клітинка (базовий стан) */
+.cell {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: var(--cell-size);
+  height: var(--cell-size);
+  border: var(--cell-border-width) solid;
+  border-color: var(--border-light) var(--border-dark) var(--border-dark) var(--border-light);
+  background-color: var(--panel-bg);
+  font-size: var(--cell-font-size);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Видимий фокус для керування з клавіатури */
+.restart-button:focus-visible,
+.cell:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: -3px;
+}
+
+.cell:active:not(.opened, .flagged) {
+  border: 1px solid var(--border-dark);
+}
+
+/* Відкрита клітинка */
+.cell.opened {
+  border: 1px solid var(--border-dark);
+  background-color: var(--opened-bg);
+  cursor: default;
+}
+
+/* Клітинка з прапорцем */
+.cell.flagged::before {
+  content: '🚩';
+  font-size: var(--icon-font-size);
+}
+
+/* Прапорець, що стоїть на міні (показується після гри) */
+.cell.correct-flag {
+  background-color: var(--correct-flag-bg);
+}
+
+/* Прапорець на клітинці без міни (показується після програшу) */
+.cell.wrong-flag::after {
+  content: '❌';
+  position: absolute;
+  font-size: var(--icon-font-size);
+}
+
+/* Міна */
+.cell.mine::before {
+  content: '💣';
+  font-size: var(--cell-font-size);
+}
+
+/* Міна, на яку натиснув гравець */
+.cell.mine.exploded {
+  background-color: var(--exploded-bg);
+}
+
+/* Цифри кількості мін поруч */
+.cell.val-1 { color: var(--color-1); }
+.cell.val-2 { color: var(--color-2); }
+.cell.val-3 { color: var(--color-3); }
+.cell.val-4 { color: var(--color-4); }
+.cell.val-5 { color: var(--color-5); }
+.cell.val-6 { color: var(--color-6); }
+.cell.val-7 { color: var(--color-7); }
+.cell.val-8 { color: var(--color-8); }
+
+/* ==========================================================================
+   Адаптивність
+   ========================================================================== */
+@media (width <= 480px) {
+  :root {
+    --cell-border-width: 2px;
+    --cell-font-size: 0.875rem;
+    --icon-font-size: 0.875rem;
+    --display-font-size: 1rem;
+  }
+
+  html {
+    padding: 0.5rem;
+  }
+
+  body {
+    padding: 0.5rem;
+  }
+
+  .restart-button {
+    width: 2rem;
+    height: 2rem;
+    font-size: 1rem;
+  }
+}
