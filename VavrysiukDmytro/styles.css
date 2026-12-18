@@ -1,0 +1,439 @@
+/* Палітра та загальне оформлення */
+:root {
+  color-scheme: light;
+  --paper: #f4f2e9;
+  --panel: #fffef8;
+  --ink: #1e302b;
+  --muted: #52615a;
+  --line: #b8bdb1;
+  --closed: #b9c8b5;
+  --open: #efeee5;
+  --red: #ae3728;
+  --mono: ui-monospace, consolas, 'Liberation Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, Arial, sans-serif;
+}
+
+.sheet {
+  max-width: 810px;
+  margin: auto;
+  padding: 22px 26px 16px;
+}
+
+.masthead,
+.page-foot,
+.intro,
+.panel-head,
+.field-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.masthead,
+.page-foot,
+.eyebrow,
+.intro-note {
+  font-family: var(--mono);
+}
+
+.masthead {
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--ink);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.masthead > :first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.emblem {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  background: var(--ink);
+  color: white;
+  font: bold 20px/1 sans-serif;
+}
+
+.intro {
+  padding: 16px 0 20px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+}
+
+.eyebrow i {
+  display: inline-block;
+  height: 7px;
+  width: 7px;
+  margin-right: 6px;
+  background: var(--red);
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: clamp(3.2rem, 8vw, 4.6rem);
+  line-height: 0.96;
+  letter-spacing: -0.07em;
+}
+
+.intro-note {
+  margin: 0;
+  text-align: right;
+  font-size: 0.77rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.intro-note strong {
+  color: var(--ink);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(205px, 0.85fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.panel,
+.key {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 17px;
+}
+
+.panel {
+  border-top: 3px solid var(--ink);
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.18rem;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+.status {
+  border: 1px solid #d6a899;
+  padding: 4px 7px;
+  color: #832c20;
+  background: #f9e5db;
+  font: 700 0.65rem/1.2 var(--mono);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+}
+
+.meter {
+  display: grid;
+  gap: 2px;
+}
+
+.meter-label {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.meter strong {
+  font: 700 1.35rem/1.15 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  padding: 0.66rem 0.78rem;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+  font:
+    650 0.79rem/1.1 system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #35493f;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #aa3c26;
+  outline-offset: 3px;
+}
+
+/* Поле та декоративні стани; легенда використовує ті самі класи. */
+.board {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 2px;
+  padding: 2px;
+  background: #7f8c7f;
+}
+
+.tile,
+.sample {
+  position: relative;
+  text-align: center;
+  color: var(--ink);
+  background: var(--open);
+  font: 750 1.2rem/1 var(--mono);
+}
+
+.tile {
+  padding: 0;
+}
+
+.tile::before {
+  content: '';
+  display: block;
+  padding-top: 100%;
+}
+
+.tile > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.closed,
+.flag,
+.wrong,
+body:has(#fresh-state:popover-open) .tile {
+  background: var(--closed);
+  box-shadow:
+    inset 2px 2px #d9e2cf,
+    inset -2px -2px #9ba994;
+}
+
+.empty {
+  background: var(--open);
+}
+
+.n1 {
+  color: #255476;
+}
+
+.n2 {
+  color: #355a33;
+}
+
+.n3 {
+  color: #933c30;
+}
+
+.flag {
+  color: #21533f;
+  background-color: #b7d1bd;
+}
+
+.wrong {
+  color: #674b3f;
+  background-color: #edd9c7;
+}
+
+.wrong::after {
+  content: '×';
+  position: absolute;
+  top: 9%;
+  right: 8%;
+  font: 800 0.65em/1 var(--mono);
+  color: #8a2920;
+}
+
+.mine {
+  background: #ced1c5;
+}
+
+.hit {
+  background: #a73c29;
+  color: white;
+}
+
+.mine,
+.hit {
+  font-family: 'DejaVu Sans', sans-serif;
+}
+
+.field-foot {
+  padding-top: 10px;
+  color: var(--muted);
+  font: 0.65rem/1.4 var(--mono);
+}
+
+.show-example {
+  border: 0;
+  padding: 0.25rem 0;
+  background: transparent;
+  color: #355744;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.show-example:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+#fresh-state {
+  padding: 0;
+  border: 0;
+}
+
+.key {
+  background: #eaece1;
+  border-top: 3px solid #6b7a68;
+}
+
+.key h2 {
+  margin-bottom: 14px;
+}
+
+.legend {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 0.84rem;
+}
+
+.sample {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border: 1px solid #899485;
+  font-size: 1rem;
+}
+
+.tip {
+  margin: 16px 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.tip strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink);
+}
+
+.page-foot {
+  margin-top: 16px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Перемикання демонстрації на початковий вигляд без JavaScript. */
+.fresh,
+body:has(#fresh-state:popover-open) .initial,
+body:has(#fresh-state:popover-open) .tile > span,
+body:has(#fresh-state:popover-open) .tile.wrong::after {
+  display: none;
+}
+
+body:has(#fresh-state:popover-open) .fresh {
+  display: inline;
+}
+
+body:has(#fresh-state:popover-open) .status {
+  border-color: #a3b3a0;
+  color: #2e503a;
+  background: #e0ebd9;
+}
+
+@media (width <= 640px) {
+  .sheet {
+    max-width: 500px;
+    padding: 14px;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .panel,
+  .key {
+    padding: 13px;
+  }
+
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 6px;
+  }
+
+  .legend li {
+    font-size: 0.78rem;
+  }
+}
+
+@media (width <= 360px) {
+  .controls {
+    gap: 7px;
+  }
+
+  .meter-label {
+    font-size: 0.62rem;
+  }
+
+  button {
+    padding: 0.65rem 0.48rem;
+  }
+}
