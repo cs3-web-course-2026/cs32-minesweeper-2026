@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minesweeper</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="game">
+      <header class="game-header">
+        <h1>Minesweeper</h1>
+        <div class="panel">
+          <p class="info">Час: <span id="timer">0</span></p>
+          <button type="button" id="restart-button" class="restart-button">
+            Рестарт
+          </button>
+          <p class="info">Прапорці: <span id="flags-counter">0</span></p>
+        </div>
+      </header>
+      <main>
+        <p
+          id="game-message"
+          class="game-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+        <div
+          id="board"
+          class="board"
+          role="group"
+          aria-label="Ігрове поле"
+        ></div>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
