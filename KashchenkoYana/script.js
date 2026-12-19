@@ -288,6 +288,12 @@ function render() {
   renderInfo();
 }
 
+function focusCell(row, col) {
+  const cellIndex = row * gameState.cols + col;
+
+  boardElement.children[cellIndex].focus();
+}
+
 function startGame() {
   stopTimer();
   gameState.status = GAME_STATUS.PROCESS;
@@ -314,14 +320,19 @@ function handleCellClick(event) {
     return;
   }
 
-  if (gameState.timerId === null && gameState.status === GAME_STATUS.PROCESS) {
+  const [row, col] = position;
+  const canStartTimer =
+    gameState.timerId === null &&
+    gameState.status === GAME_STATUS.PROCESS &&
+    board[row][col].state === CELL_STATE.CLOSED;
+
+  if (canStartTimer) {
     startTimer(renderInfo);
   }
 
-  const [row, col] = position;
-
   openCell(row, col);
   render();
+  focusCell(row, col);
 }
 
 function handleCellRightClick(event) {
@@ -337,6 +348,7 @@ function handleCellRightClick(event) {
 
   toggleFlag(row, col);
   render();
+  focusCell(row, col);
 }
 
 boardElement.addEventListener('click', handleCellClick);
