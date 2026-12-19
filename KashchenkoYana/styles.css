@@ -1,0 +1,162 @@
+:root {
+  --board-columns: 10;
+  --cell-size: 2rem;
+  --cell-gap: 2px;
+  --cell-font-size: 1.1rem;
+  --info-font-size: 1.1rem;
+  --message-font-size: 1.1rem;
+  --color-page: #e9eef3;
+  --color-card: #fff;
+  --color-text: #333;
+  --color-info-background: #333;
+  --color-info-text: #ff5252;
+  --color-button: #4a90e2;
+  --color-button-hover: #357abd;
+  --color-cell-closed: #b0bec5;
+  --color-cell-hover: #9fb0b9;
+  --color-cell-opened: #eceff1;
+  --color-cell-mine: #ef5350;
+  --color-flag: #d32f2f;
+  --color-win: #2e7d32;
+  --color-lose: #c62828;
+}
+
+body {
+  margin: 0;
+  padding: 30px;
+  font-family: Arial, sans-serif;
+  background-color: var(--color-page);
+  display: flex;
+  justify-content: center;
+}
+
+.game {
+  background-color: var(--color-card);
+  padding: 20px 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 15%);
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 15px;
+  color: var(--color-text);
+}
+
+.panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.info {
+  margin: 0;
+  padding: 6px 12px;
+  font-size: var(--info-font-size);
+  font-weight: bold;
+  color: var(--color-info-text);
+  background-color: var(--color-info-background);
+  border-radius: 5px;
+}
+
+.restart-button {
+  padding: 8px 18px;
+  font-size: 1rem;
+  color: var(--color-card);
+  background-color: var(--color-button);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.restart-button:hover {
+  background-color: var(--color-button-hover);
+}
+
+.game-message {
+  min-height: 1.5rem;
+  margin: 0 0 10px;
+  font-size: var(--message-font-size);
+  font-weight: bold;
+}
+
+.game-message.win {
+  color: var(--color-win);
+}
+
+.game-message.lose {
+  color: var(--color-lose);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--board-columns), var(--cell-size));
+  gap: var(--cell-gap);
+  justify-content: center;
+}
+
+.cell {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--cell-font-size);
+  font-weight: bold;
+  background-color: var(--color-cell-closed);
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cell:hover {
+  background-color: var(--color-cell-hover);
+}
+
+.cell.opened {
+  background-color: var(--color-cell-opened);
+  cursor: default;
+}
+
+.cell.flagged {
+  color: var(--color-flag);
+}
+
+.cell.mine {
+  color: #212121;
+  background-color: var(--color-cell-mine);
+}
+
+.number-1 {
+  color: #1e88e5;
+}
+
+.number-2 {
+  color: #43a047;
+}
+
+.number-3 {
+  color: #e53935;
+}
+
+.number-4 {
+  color: #3949ab;
+}
+
+.number-5 {
+  color: #8e24aa;
+}
+
+.number-6 {
+  color: #00897b;
+}
+
+.number-7 {
+  color: #212121;
+}
+
+.number-8 {
+  color: #757575;
+}
