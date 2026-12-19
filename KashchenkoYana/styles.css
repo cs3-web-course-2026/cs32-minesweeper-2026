@@ -160,3 +160,25 @@ h1 {
 .number-8 {
   color: #757575;
 }
+
+@media (width <= 420px) {
+  :root {
+    --cell-size: 1.6rem;
+    --cell-font-size: 0.9rem;
+    --info-font-size: 0.95rem;
+  }
+
+  body {
+    padding: 10px;
+  }
+
+  .game {
+    padding: 15px 10px;
+  }
+
+  .panel {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+}
